@@ -105,6 +105,20 @@ RFQ، رهگیری و catalog واردشده در حافظه‌اند؛ RFQ و �
 
 مسیرهای جدید: `GET /api/insights/:decisionId?distanceKm=` و `POST /api/insights/demurrage`. تحلیل‌ها فقط با دکمهٔ کاربر و برای تصمیم همان tenant بارگذاری می‌شوند و در حافظه محاسبه می‌شوند.
 
+## آزمایشگاه برج کنترل: پنج ایده از رقبای بین‌المللی
+
+از ناوبری «برج کنترل آزمایشی» را باز کنید؛ نیازی به ایجاد تصمیم حمل نیست. سه پروندهٔ ساختگی برای دریایی، هوایی و زمینی آماده‌اند. در پروندهٔ شانگهای–روتردام، اختلال دوم پیش‌بینی رسیدن را به روز ۳۴ می‌رساند. بدون اقدام، ۴۰۰ واحد دیر می‌رسند؛ اتصال جایگزین با ۴۸۰ دلار هزینهٔ اضافی آن را به ۲۴۰ واحد می‌رساند؛ اولویت بارگیری با ۹۵۰ دلار اضافه، همهٔ واحدها را در موعد نگه می‌دارد.
+
+| الهام از محصول بین‌المللی | قابلیت CargoIQ |
+|---|---|
+| [project44 — Ocean Exceptions](https://www.project44.com/press-releases/project44-launches-ai-ocean-exceptions-agent-to-autonomously-resolve-rolled-container-disruptions/) | صندوق اختلال و مقایسهٔ طرح‌های بازیابی با هزینه، زمان رسیدن و تعداد واحدهای دیررس |
+| [FourKites — Dynamic Ocean ETA](https://www.fourkites.ai/press/fourkites-expands-its-market-leading-ocean-visibility-platform-with-industry-first-dynamic-eta-for-ocean-shipping-and-new-tools-to-manage-demurrage-and-detention) | بازپخش مرحله‌ای رویدادها؛ عقب و جلو بروید تا تغییر پیش‌بینی ETA را ببینید |
+| [Flexport — Control Tower](https://www.flexport.com/technology/control-tower/) | اثر طرح انتخابی بر موعد و تعداد واحدهای هر SKU |
+| [Shippeo — Ports & Terminals](https://www.shippeo.com/platform/multimodal-network/ports-terminals) | کارنامهٔ تحویل به‌موقع حامل با تعداد نمونه و وضعیت «بدون نمونه» |
+| [Xeneta — Ocean Freight Benchmarking](https://www.xeneta.com/products/ocean-freight) | مقایسهٔ نرخ پایه با بازه و نقطهٔ مرجع ساختگیِ همان مسیر و تجهیزات، بدون هزینهٔ بازیابی |
+
+همهٔ محاسبات در مرورگر روی fixture ثابت اجرا می‌شوند. انتخاب‌ها با تغییر پرونده بازنشانی می‌شوند و هیچ API، تاریخچه، نرخ زنده یا رزروی درگیر نیست. این مقایسهٔ قابلیت‌ها رتبه‌بندی بازار نیست.
+
 ## کنسول UI/UX و وضعیت backlog
 
 بازطراحی بر اساس `uploads/cargo-iq-ai-agent-backlog.md` با حفظ API، محاسبات و مرز tenant انجام شد. محصول فعلی **تصمیم‌یار با دادهٔ نمونه** است، نه سامانهٔ زندهٔ ناوگان؛ شاخص‌های ساختگی، مشتری، پروفایل یا مجوزهای فرضی اضافه نشده‌اند.

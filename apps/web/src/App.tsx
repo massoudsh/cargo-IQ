@@ -8,6 +8,7 @@ import DecisionWorkspace from "./components/DecisionWorkspace";
 import LandedCostPanel from "./components/LandedCostPanel";
 import OffersPanel from "./components/OffersPanel";
 import InsightsPanel from "./components/InsightsPanel";
+import ControlTower from "./components/ControlTower";
 import type { RecommendResponse, RfqRequest, ShipmentRequest } from "./types";
 
 export default function App() {
@@ -83,6 +84,7 @@ export default function App() {
       <section id="operations" tabIndex={-1} aria-label="پیگیری و مدارک">
         <TradeTools key={decision?.decisionId ?? "no-decision"} decision={decision} />
       </section>
+      <ControlTower />
     </AppShell>
   );
 }

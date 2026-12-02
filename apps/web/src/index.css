@@ -127,3 +127,27 @@ th small, th time { display: block; color: var(--muted); }
 .timeline.planned li.overdue { color: var(--warning); border-color: var(--warning); }
 .rfq-message { white-space: pre-wrap; font-family: var(--font); background: var(--surface-subtle); border: 1px solid var(--soft-border); border-radius: var(--radius-sm); padding: var(--space-3); font-size: var(--text-sm); }
 .copy-block { margin-block-start: var(--space-4); }
+
+.control-tower { display: grid; gap: var(--space-5); }
+.tower-header { border-inline-start: 4px solid var(--accent); padding-inline-start: var(--space-4); }
+.tower-header h2 { margin-block: var(--space-2); }
+.tower-header p { margin-block: var(--space-2) 0; }
+.tower-analysis { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+.control-tower legend { padding-inline: var(--space-2); font-weight: 800; }
+.tower-inbox button { display: grid; align-content: start; gap: var(--space-1); text-align: start; height: 100%; }
+.tower-inbox button[aria-pressed="true"], .tower-events button[aria-current="step"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tower-inbox small, .tower-events small, .tower-plan small { display: block; font-size: var(--text-sm); font-weight: 500; }
+.tower-eta { padding: var(--space-3); background: var(--accent-soft); color: var(--accent); border-radius: var(--radius-sm); font-weight: 700; }
+.tower-events { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); list-style: none; padding: 0; margin: 0; }
+.tower-events button { width: 100%; text-align: start; }
+.tower-events p { margin-block: var(--space-2) 0; }
+.tower-plan { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; margin-block-start: var(--space-2); padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+.tower-plan:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.tower-plan input { flex: none; min-height: 0; width: 20px; height: 20px; accent-color: var(--accent); }
+.tower-orders { margin: 0; }
+.tower-orders .status-badge { align-self: start; }
+.tower-orders .status-warning { color: var(--warning); }
+.tower-orders .status-success { color: var(--success); }
+.tower-metrics { margin-block: var(--space-3); }
+.tower-metrics > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2); border-block-end: 1px solid var(--soft-border); }
+.tower-metrics dd { margin: 0; font-weight: 700; }

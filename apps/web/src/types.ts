@@ -10,6 +10,8 @@ export type {
   FreightMeasures,
   LandedCostResult,
   OfferComparison,
+  QuoteOffer,
+
   ReadinessResult,
   DecisionInsights,
   DemurrageResult,

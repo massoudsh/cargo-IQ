@@ -3,10 +3,12 @@ import { Router } from "express";
 import type { DecisionStore } from "../decisionStore.js";
 import type { OfferComparison, QuoteOffer, RfqRequest } from "../types.js";
 
-export function createQuotesRouter(store: DecisionStore) {
+export function createQuoteRecords() {
+  return { rfqs: new Map<string, RfqRequest>(), offers: new Map<string, QuoteOffer[]>() };
+}
+
+export function createQuotesRouter(store: DecisionStore, { rfqs, offers } = createQuoteRecords()) {
   const router = Router();
-  const rfqs = new Map<string, RfqRequest>();
-  const offers = new Map<string, QuoteOffer[]>();
 
   router.post("/request", (req, res) => {
     const { decisionId, forwarders } = req.body ?? {};

@@ -4,13 +4,14 @@ declare global {
   namespace Express {
     interface Request {
       tenantId: string;
+      workspaceTenantId: string;
     }
   }
 }
 
 const minuteMs = 60_000;
 
-export function tenantGuard(): RequestHandler {
+export function tenantGuard(workspaceScopes?: string[]): RequestHandler {
   const configuredKeys = process.env.CARGOIQ_API_KEYS?.split(",")
     .map((value) => value.trim())
     .filter(Boolean) ?? [];
@@ -18,6 +19,7 @@ export function tenantGuard(): RequestHandler {
   return (req, res, next) => {
     if (configuredKeys.length === 0) {
       req.tenantId = "development";
+      req.workspaceTenantId = "development";
       next();
       return;
     }
@@ -28,7 +30,9 @@ export function tenantGuard(): RequestHandler {
       return;
     }
 
-    req.tenantId = `key:${configuredKeys.indexOf(apiKey) + 1}`;
+    const index = configuredKeys.indexOf(apiKey);
+    req.tenantId = `key:${index + 1}`;
+    req.workspaceTenantId = workspaceScopes?.[index] ?? req.tenantId;
     next();
   };
 }

@@ -11,6 +11,8 @@ services:
       # Empty keys = single shared development tenant. Set one key per tenant
       # before exposing this to anyone.
       CARGOIQ_API_KEYS: ${CARGOIQ_API_KEYS:-}
+      CARGOIQ_WORKSPACE_DATABASE_URL: ${CARGOIQ_WORKSPACE_DATABASE_URL:-}
+      CARGOIQ_WORKSPACE_TENANTS: ${CARGOIQ_WORKSPACE_TENANTS:-}
       CORS_ORIGIN: ${CORS_ORIGIN:-}
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
       OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-cargoiq-api}

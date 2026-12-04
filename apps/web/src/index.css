@@ -151,3 +151,10 @@ th small, th time { display: block; color: var(--muted); }
 .tower-metrics { margin-block: var(--space-3); }
 .tower-metrics > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2); border-block-end: 1px solid var(--soft-border); }
 .tower-metrics dd { margin: 0; font-weight: 700; }
+
+.workspace-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.workspace-body { display: grid; gap: var(--space-4); margin-block-start: var(--space-4); }
+.workspace-editor fieldset { display: grid; gap: var(--space-3); margin-block: var(--space-2) var(--space-4); }
+.workspace-editor button { justify-self: start; }
+.workspace-editor textarea { width: 100%; max-width: 100%; resize: vertical; font: inherit; padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
+.shipment-workspace li { overflow-wrap: anywhere; }

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 const links = [
   ["overview", "نمای کلی"], ["plan", "برنامه‌ریزی حمل"],
   ["history", "تصمیم‌ها و گزارش"], ["pricing", "هزینه و پیشنهادها"], ["insights", "تحلیل سفر"], ["operations", "پیگیری و مدارک"],
-  ["control-tower", "برج کنترل آزمایشی"],
+  ["shipment-workspace", "فضای کار محموله"], ["control-tower", "برج کنترل آزمایشی"],
 ] as const;
 
 function initialTheme() {

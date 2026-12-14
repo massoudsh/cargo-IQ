@@ -109,7 +109,10 @@ describe("shell and accessible primitives", () => {
     localStorage.setItem("cargoiq-theme", "dark");
     render(<AppShell>Content</AppShell>);
     expect(document.documentElement.dataset.theme).toBe("dark");
-    fireEvent.click(screen.getByRole("button", { name: "حالت تاریک" }));
+    const toggle = screen.getByRole("button", { name: "حالت روشن" });
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: "حالت تاریک" })).toHaveAttribute("aria-pressed", "false");
     expect(document.documentElement.dataset.theme).toBe("light");
     expect(localStorage.getItem("cargoiq-theme")).toBe("light");
   });

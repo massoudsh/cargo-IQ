@@ -44,6 +44,7 @@ export default function ShipmentForm({ loading, onSubmit }: Props) {
     const field = event.target;
     if (field instanceof HTMLInputElement && field.name) setErrors((previous) => { const next = { ...previous }; delete next[field.name]; return next; });
   }}>
+    <p className="eyebrow">برنامه‌ریزی حمل</p>
     <h2>مقایسهٔ گزینه‌های حمل</h2>
     <p className="hint">اطلاعات نمونه‌اند؛ قیمت نهایی و مسیر قابل‌اجرا باید با فورواردر تأیید شود.</p>
     {Object.keys(errors).length > 0 && <div ref={summary} tabIndex={-1} className="error" role="alert"><strong>لطفاً فیلدهای زیر را اصلاح کنید:</strong><ul>{Object.entries(errors).map(([name, message]) => <li key={name}><a href={`#shipment-${name}`} onClick={(event) => { event.preventDefault(); focusField(name); }}>{labels[name]}: {message}</a></li>)}</ul></div>}

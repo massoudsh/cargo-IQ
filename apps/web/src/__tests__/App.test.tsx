@@ -38,6 +38,30 @@ function submitShipment() {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  window.history.replaceState(null, "", "/");
+});
+
+describe("dashboard navigation", () => {
+  it("takes users directly to the planner and loads real tenant counts on request", async () => {
+    const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(json({ decisions: [decision()] }));
+    render(<App />);
+    expect(fetch).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("link", { name: "شروع برنامه‌ریزی" }));
+    expect(screen.getByRole("region", { name: "برنامه‌ریزی حمل" })).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "بارگذاری آمار تصمیم‌ها" }));
+    expect(await screen.findByRole("table")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /تصمیم‌های ثبت‌شده/ })).toHaveTextContent("۱");
+    expect(fetch).toHaveBeenCalledExactlyOnceWith("/api/shipments/history", undefined);
+  });
+
+  it.each([["هزینه و پیشنهادها", "pricing"], ["تحلیل سفر", "insights"]])("keeps %s reachable before a decision exists", (name, id) => {
+    render(<App />);
+    const link = screen.getByRole("link", { name });
+    expect(link).toHaveAttribute("href", `#${id}`);
+    fireEvent.click(link);
+    expect(document.getElementById(id)).toHaveFocus();
+    expect(document.getElementById(id)).toHaveTextContent("یک تصمیم بسازید یا از تاریخچه انتخاب کنید");
+  });
 });
 
 describe("shipment comparison", () => {

@@ -2,7 +2,7 @@
 
 # Build context: repository root, because the web app imports shared types from
 # apps/api/src (type-only; no server code enters the bundle).
-FROM node:20-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /repo
 COPY apps/api/src/types.ts apps/api/src/workspaceTypes.ts ./apps/api/src/
 COPY apps/web/package.json apps/web/package-lock.json ./apps/web/

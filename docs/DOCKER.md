@@ -4,7 +4,7 @@ Two images, one compose file:
 
 | Image | Base | Serves | Port |
 |---|---|---|---|
-| `cargoiq-api` | `node:20-alpine` | Express API (`dist/index.js`) | 4000, internal only |
+| `cargoiq-api` | `node:24-alpine` | Express API (`dist/index.js`) | 4000, internal only |
 | `cargoiq-web` | `nginx:1.27-alpine` | Built React SPA + reverse proxy for `/api` | 8080 |
 
 The browser calls relative `/api/...` paths. nginx proxies them to the `api`
@@ -12,6 +12,8 @@ service, so no API URL is baked into the bundle and no CORS configuration is
 needed for the bundled setup.
 
 ## Quick start
+
+Run from the repository root on the latest `main`. If Compose says `no configuration file provided`, check the current branch and confirm `docker-compose.yml` exists before retrying. An old local branch without an upstream will not switch to `main` when you run `git pull`.
 
 ```bash
 cp .env.example .env          # optional: set CARGOIQ_API_KEYS before sharing

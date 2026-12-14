@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Build context: repository root (the web app imports types from apps/api).
-FROM node:20-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /repo/apps/api
 COPY apps/api/package.json apps/api/package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -9,7 +9,7 @@ COPY apps/api/tsconfig.json apps/api/tsconfig.build.json ./
 COPY apps/api/src ./src
 RUN npm run build && npm prune --omit=dev
 
-FROM node:20-alpine AS runtime
+FROM node:24-alpine AS runtime
 ENV NODE_ENV=production \
     PORT=4000
 WORKDIR /app

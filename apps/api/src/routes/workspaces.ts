@@ -16,7 +16,8 @@ export function createWorkspacesRouter(store: WorkspaceStore, decisions: Decisio
   };
   router.get("/", handle(async (req, res) => { res.json({ workspaces: await store.list(req.workspaceTenantId) }); }));
   router.get("/:id", handle(async (req, res) => {
-    const item = await store.get(req.workspaceTenantId, req.params.id);
+    const id = req.params.id;
+    const item = typeof id === "string" ? await store.get(req.workspaceTenantId, id) : undefined;
     if (!item) throw new WorkspaceError("فضای کار پیدا نشد.", 404);
     res.json(workspaceView(item, new Date().toISOString()));
   }));
@@ -49,7 +50,8 @@ export function createWorkspacesRouter(store: WorkspaceStore, decisions: Decisio
     res.status(inserted ? 201 : 200).json(workspaceView(existing, now));
   }));
   router.post("/:id/actions", handle(async (req, res) => {
-    const item = await store.get(req.workspaceTenantId, req.params.id);
+    const id = req.params.id;
+    const item = typeof id === "string" ? await store.get(req.workspaceTenantId, id) : undefined;
     if (!item) throw new WorkspaceError("فضای کار پیدا نشد.", 404);
     const body = record(req.body);
     const previous = item.revision;

@@ -48,6 +48,22 @@ describe("mock control tower in the app", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it("uses the budget to pick a plan and exposes the public source for the document scenario", () => {
+    render(<App />);
+    const tower = within(screen.getByRole("region", { name: "آزمایشگاه برج کنترل حمل" }));
+    const apply = tower.getByRole("button", { name: "نمایش اثر طرح پیشنهادی" });
+    const budget = tower.getByRole("slider", { name: /سقف بودجه/ });
+    fireEvent.change(budget, { target: { value: "479" } });
+    fireEvent.click(apply);
+    expect(tower.getByRole("radio", { name: /ادامه بدون تغییر/ })).toBeChecked();
+    fireEvent.change(budget, { target: { value: "480" } });
+    fireEvent.click(apply);
+    expect(tower.getByRole("radio", { name: /اتصال جایگزین/ })).toBeChecked();
+    fireEvent.click(tower.getByRole("button", { name: /جا ماندن از مهلت ارسال مدارک/ }));
+    expect(tower.getByRole("link", { name: /Maersk Norway/ })).toHaveAttribute("href", expect.stringContaining("no-document-no-load"));
+    expect(tower.getByText("۶۰ واحد دیررس", { exact: true })).toBeInTheDocument();
+  });
+
   it("switches modes, resets the selected recovery, and shows lane-specific sample data", () => {
     render(<App />);
     const tower = within(screen.getByRole("region", { name: "آزمایشگاه برج کنترل حمل" }));

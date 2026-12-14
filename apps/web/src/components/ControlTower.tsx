@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { benchmarkRate, demoScenarios, onTimeRate, replayScenario, type DemoScenario } from "../controlTower";
+import { benchmarkRate, demoScenarios, onTimeRate, pickRecovery, replayScenario, type DemoScenario } from "../controlTower";
 
 const number = new Intl.NumberFormat("fa-IR");
 const signed = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1, signDisplay: "exceptZero" });
@@ -9,8 +9,11 @@ const usd = (value: number) => `${number.format(value)} دلار`;
 function ScenarioReplay({ scenario }: { scenario: DemoScenario }) {
   const [step, setStep] = useState(scenario.events.length - 1);
   const [planIndex, setPlanIndex] = useState(0);
+  const [budget, setBudget] = useState(0);
   const { eta, delay, options } = replayScenario(scenario, step);
   const active = options[planIndex] ?? options[0];
+  const suggested = pickRecovery(options, budget);
+  const maxBudget = Math.max(0, ...scenario.recoveries.map((plan) => plan.extraUsd));
   const { deltaPercent, position } = benchmarkRate(scenario);
   const { low, high, midpoint } = scenario.benchmark;
 
@@ -37,6 +40,12 @@ function ScenarioReplay({ scenario }: { scenario: DemoScenario }) {
       <fieldset className="tool-card tower-plans">
         <legend>مقایسهٔ سناریوهای بازیابی</legend>
         <p className="hint">یک طرح را برای محاسبهٔ دوبارهٔ اثر بر سفارش‌ها انتخاب کنید. این انتخاب هیچ رزروی ایجاد نمی‌کند.</p>
+        {options.length > 1 && <div className="tower-budget">
+          <label className="field" htmlFor="tower-budget">سقف بودجهٔ بازیابی: {usd(budget)}</label>
+          <input id="tower-budget" type="range" min={0} max={maxBudget} step={1} value={budget} aria-valuetext={usd(budget)} onChange={(event) => setBudget(Number(event.target.value))} />
+          <p className="hint">کمترین واحد دیررس در سقف بودجه، سپس کمترین هزینه: <strong>{options[suggested].label}</strong></p>
+          <button type="button" className="secondary-btn" onClick={() => setPlanIndex(suggested)}>نمایش اثر طرح پیشنهادی</button>
+        </div>}
         {options.map((plan, index) => <label className="tower-plan" key={plan.label}>
           <input type="radio" name="tower-recovery" checked={planIndex === index} onChange={() => setPlanIndex(index)} />
           <span><strong>{plan.label}</strong> · <bdi>{plan.carrier}</bdi><small>رسیدن: روز {number.format(plan.eta)} · {usd(plan.cost)}{plan.extraUsd > 0 && ` (افزوده: ${usd(plan.extraUsd)})`} · {number.format(plan.lateUnits)} واحد دیررس</small></span>
@@ -96,6 +105,11 @@ export default function ControlTower() {
         </button>)}
       </div>
     </fieldset>
+    <aside className="tower-evidence">
+      <p className="eyebrow">مبنای واقعی سناریو</p>
+      <p>{scenario.evidence.fact} <a href={scenario.evidence.url} target="_blank" rel="noreferrer"><bdi>{scenario.evidence.publisher}</bdi> — منبع رسمی</a></p>
+      <p className="hint">روزهای تأخیر، مبالغ، سفارش‌ها و گزینه‌های بازیابی فرض آموزشی‌اند؛ از منبع نقل نشده‌اند.</p>
+    </aside>
     <ScenarioReplay key={scenario.id} scenario={scenario} />
   </section>;
 }

@@ -158,3 +158,22 @@ th small, th time { display: block; color: var(--muted); }
 .workspace-editor button { justify-self: start; }
 .workspace-editor textarea { width: 100%; max-width: 100%; resize: vertical; font: inherit; padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
 .shipment-workspace li { overflow-wrap: anywhere; }
+
+.control-tower {
+  background: radial-gradient(ellipse at top right, var(--accent-soft), transparent 58%), var(--surface);
+}
+.tower-header { padding: clamp(1rem, 3vw, 2rem); border-radius: var(--radius); background: var(--surface); }
+.tower-header h2 { font-size: var(--text-xl); }
+.tower-inbox .tower-analysis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.tower-inbox button { box-shadow: var(--shadow); }
+.tower-evidence, .tower-budget { padding: var(--space-4); border: 1px solid var(--soft-border); border-radius: var(--radius-sm); background: var(--surface-subtle); }
+.tower-evidence p, .tower-budget p { margin-block: 0 var(--space-2); }
+.tower-evidence p:last-child { margin-block-end: 0; }
+.tower-budget { margin-block-end: var(--space-4); }
+.tower-budget input { width: 100%; accent-color: var(--accent); margin-inline: 0; }
+@media (prefers-reduced-transparency: no-preference) {
+  .tower-header { background: var(--glass); }
+}
+@media (forced-colors: active) {
+  .tower-inbox button[aria-pressed="true"], .tower-events button[aria-current="step"] { outline: 2px solid Highlight; outline-offset: -4px; }
+}

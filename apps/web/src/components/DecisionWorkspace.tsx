@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { RecommendResponse } from "../types";
 import { decisionCsv, filterDecisions, needsReview, type DecisionFilters } from "../decisionReport";
 import GlassSurface from "./GlassSurface";
 import DecisionTable from "./DecisionTable";
+import ConsoleIcon from "./ConsoleIcon";
+import DashboardHero from "./DashboardHero";
 
 interface Props {
   decisions: RecommendResponse[];
@@ -10,11 +12,12 @@ interface Props {
   busy: boolean;
   onReload: () => void;
   onSelect: (decision: RecommendResponse) => void;
+  children?: ReactNode;
 }
 const pageSize = 10;
 const defaults: DecisionFilters = { query: "", from: "", to: "", status: "all", order: "newest" };
 
-export default function DecisionWorkspace({ decisions, loaded, busy, onReload, onSelect }: Props) {
+export default function DecisionWorkspace({ decisions, loaded, busy, onReload, onSelect, children }: Props) {
   const [filters, setFilters] = useState(defaults);
   const [page, setPage] = useState(0);
   const [now, setNow] = useState(Date.now);
@@ -57,14 +60,16 @@ export default function DecisionWorkspace({ decisions, loaded, busy, onReload, o
   }
 
   return <>
-    <GlassSurface id="overview" tabIndex={-1} variant="subtle" aria-labelledby="overview-title">
-      <p className="eyebrow">از برآورد تا پیگیری داخلی</p><h1 id="overview-title">نمای کلی تصمیم‌های حمل</h1>
-      <p className="hint">فقط تاریخچهٔ قابل‌دسترسی این سازمان؛ تعداد تصمیم با تعداد محمولهٔ فعال برابر نیست.</p>
-      <div className="kpi-grid">
-        {([["تصمیم‌های ثبت‌شده", decisions.length, "all"], ["نیازمند بازبینی داخلی", reviewCount, "review"], ["برآوردهای تازه", decisions.length - reviewCount, "current"]] as const).map(([title, count, status]) => <button className="kpi" key={status} type="button" disabled={!loaded || busy} onClick={() => showQueue(status)}><span>{title}</span><strong>{loaded ? count.toLocaleString("fa-IR") : "—"}</strong><small>مشاهدهٔ تصمیم‌ها</small></button>)}
+    <section id="overview" tabIndex={-1} aria-labelledby="overview-title">
+      <DashboardHero onRefresh={onReload} busy={busy} />
+      <div className="kpi-grid overview-metrics">
+        {([["تصمیم‌های ثبت‌شده", decisions.length, "all", "history"], ["نیازمند بازبینی داخلی", reviewCount, "review", "operations"], ["برآوردهای تازه", decisions.length - reviewCount, "current", "insights"]] as const).map(([title, count, status, icon]) => <button className="kpi" key={status} type="button" disabled={!loaded || busy} onClick={() => showQueue(status)}>
+          <span className="kpi-icon"><ConsoleIcon name={icon} /></span><span>{title}</span><strong>{loaded ? count.toLocaleString("fa-IR") : "—"}</strong><small>{loaded ? "مشاهدهٔ تصمیم‌ها" : "در انتظار بارگذاری تاریخچه"}</small>
+        </button>)}
       </div>
-      <p className="hint">آمار تأخیر، تحویل به‌موقع و عملکرد واقعی فورواردر در API فعلی موجود نیست. بازبینی قدیمی به معنی تأخیر محموله نیست.</p>
-    </GlassSurface>
+      <p className="hint metrics-note">آمار فقط از تاریخچهٔ این سازمان است، نه محموله‌های فعال. نیاز به بازبینی برآورد به معنی تأخیر محموله نیست.</p>
+    </section>
+    {children}
     <GlassSurface id="history" tabIndex={-1} className="history" aria-labelledby="history-title" aria-busy={busy}>
       <div className="section-heading"><div><p className="eyebrow">جست‌وجو و بررسی</p><h2 id="history-title">تصمیم‌ها و پیش‌نمایش گزارش</h2></div><button type="button" className="secondary-btn" disabled={busy} onClick={onReload}>تازه‌سازی تاریخچهٔ این سازمان</button></div>
       {!loaded && !busy && <p role="status">برای مشاهدهٔ آمار و گزارش، تاریخچه را تازه‌سازی کنید.</p>}

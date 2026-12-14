@@ -56,7 +56,8 @@ export default function InsightsPanel({ decision }: { decision: RecommendRespons
   const maxCo2 = Math.max(1, ...estimates.map((estimate) => estimate.co2eKg));
   const now = Date.now();
 
-  return <section id="insights" tabIndex={-1} aria-label="تحلیل سفر و هزینه‌های بندری" aria-busy={!insights && !error}>
+  return <section id="insights" className="glass-surface" tabIndex={-1} aria-label="تحلیل سفر و هزینه‌های بندری" aria-busy={loaded && !insights && !error}>
+    <p className="eyebrow">تصمیم‌گیری</p>
     <h2>تحلیل سفر و هزینه‌های بندری</h2>
     <p className="hint">تحلیل‌ها برای همین تصمیم محاسبه می‌شوند و برآورد برنامه‌ریزی‌اند؛ نه گزارش رسمی انتشار، نه طبقه‌بندی گمرکی.</p>
     {!loaded && <button type="button" className="secondary-btn" onClick={() => setLoaded(true)}>محاسبهٔ تحلیل این تصمیم</button>}

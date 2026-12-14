@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
 
 # Build context: repository root, because the web app imports shared types from
-# apps/api/src/types.ts (type-only; no server code enters the bundle).
+# apps/api/src (type-only; no server code enters the bundle).
 FROM node:20-alpine AS build
 WORKDIR /repo
-COPY apps/api/src/types.ts ./apps/api/src/types.ts
+COPY apps/api/src/types.ts apps/api/src/workspaceTypes.ts ./apps/api/src/
 COPY apps/web/package.json apps/web/package-lock.json ./apps/web/
 WORKDIR /repo/apps/web
 RUN npm ci --no-audit --no-fund

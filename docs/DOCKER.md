@@ -29,6 +29,16 @@ Stop and remove containers (image history is kept):
 docker compose down
 ```
 
+## Persistent workspaces (optional)
+
+The default stack is a local, in-memory demo. To run it with PostgreSQL, supply `CARGOIQ_POSTGRES_PASSWORD` (URL-safe, e.g. random hex), `CARGOIQ_API_KEYS`, and `CARGOIQ_WORKSPACE_TENANTS` through your local configuration or secret manager, then run:
+
+```bash
+docker compose -f docker-compose.yml -f compose.postgres.yml up -d --build --wait
+```
+
+The overlay does not publish PostgreSQL. It creates a named volume and initializes the workspace table on the first start. The API waits for PostgreSQL to accept TCP connections and for the table to exist. An existing database volume does not rerun initialization scripts; apply `apps/api/db/workspaces.sql` separately if needed. Keep the volume when stopping the stack. For a keyed browser deployment, see the trusted gateway setup in [Shipment Workspace](SHIPMENT-WORKSPACE.md); the image does not embed an API key in the browser bundle.
+
 ## What the images do
 
 `apps/api/Dockerfile`
@@ -40,8 +50,7 @@ docker compose down
 
 `apps/web/Dockerfile`
 
-1. Copies **only** `apps/api/src/types.ts` plus the web app (the SPA imports
-   shared types from the API package at compile time; it is a type-only import).
+1. Copies `apps/api/src/types.ts` and `apps/api/src/workspaceTypes.ts` plus the web app. The SPA uses those contracts only at compile time.
 2. Builds the Vite bundle in the same repo layout.
 3. Copies `dist` into nginx, applies `apps/web/nginx.conf`, runs as the stock
    nginx user.
@@ -72,11 +81,7 @@ visitor shares the `development` tenant and all stored decisions.
 
 ## Operational limits you must respect
 
-- **State is in memory.** Decisions, RFQ drafts, tracking records and imported
-  routes live in the API process. `docker compose down`, a crash, or a new
-  image replaces all of it. There is no volume to mount because there is no
-  persistence adapter yet - `apps/api/db/schema.sql` is a schema, not a
-  connection.
+- **Only the workspace has optional persistence.** Recommendations, RFQ drafts and unaccepted offers, tracking records, and route imports remain in the API process. A restart clears those records even with the PostgreSQL overlay.
 - **Run exactly one API replica.** Two containers behind the proxy would each
   hold a different in-memory history and return 404 for records the other
   created. Do not use `docker compose up --scale api=2` or replicate it in

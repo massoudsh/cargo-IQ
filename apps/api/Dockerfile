@@ -22,6 +22,6 @@ EXPOSE 4000
 # The API keeps all decisions, RFQ drafts and tracking records in memory, so a
 # restart or a second replica loses/duplicates state. Run exactly one replica.
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||4000)+'/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  CMD node -e "const key=(process.env.CARGOIQ_API_KEYS ?? '').split(',').map(s=>s.trim()).find(Boolean); fetch('http://127.0.0.1:'+(process.env.PORT||4000)+'/health',{headers:key?{'x-api-key':key}:{}}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
 CMD ["node", "dist/index.js"]

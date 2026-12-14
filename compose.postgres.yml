@@ -1,0 +1,31 @@
+# Combine with docker-compose.yml for durable shipment workspaces.
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cargoiq
+      POSTGRES_USER: cargoiq
+      POSTGRES_PASSWORD: ${CARGOIQ_POSTGRES_PASSWORD:?Set a URL-safe CARGOIQ_POSTGRES_PASSWORD}
+    volumes:
+      - workspace-db:/var/lib/postgresql/data
+      - ./apps/api/db/workspaces.sql:/docker-entrypoint-initdb.d/10-workspaces.sql:ro
+    healthcheck:
+      # TCP skips the temporary socket-only server used by initdb.
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -v ON_ERROR_STOP=1 -c 'SELECT id FROM shipment_workspaces LIMIT 0' >/dev/null"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 15s
+
+  api:
+    environment:
+      CARGOIQ_API_KEYS: ${CARGOIQ_API_KEYS:?Set CARGOIQ_API_KEYS}
+      CARGOIQ_WORKSPACE_TENANTS: ${CARGOIQ_WORKSPACE_TENANTS:?Set CARGOIQ_WORKSPACE_TENANTS}
+      CARGOIQ_WORKSPACE_DATABASE_URL: postgresql://cargoiq:${CARGOIQ_POSTGRES_PASSWORD:?Set a URL-safe CARGOIQ_POSTGRES_PASSWORD}@postgres:5432/cargoiq
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  workspace-db:
